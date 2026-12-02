@@ -1,0 +1,1 @@
+Colours now match your phone's Settings app: pages are a shade deeper and cards are lighter, so cards stand out from the page instead of looking darker than it.
