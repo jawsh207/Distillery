@@ -13,16 +13,22 @@ import androidx.compose.ui.platform.LocalContext
 /**
  * Material 3 Expressive with the system's dynamic (wallpaper) colors.
  * Android 16+ always provides dynamic colors, so there's no static fallback.
+ * Colour roles match the system Settings app, so cards stand out the same way: pages use
+ * surfaceContainer (as does the bottom bar, which blends into them) and cards surfaceBright.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DistilleryTheme(content: @Composable () -> Unit) {
     val context = LocalContext.current
-    val colorScheme = if (isSystemInDarkTheme()) {
+    val wallpaper = if (isSystemInDarkTheme()) {
         dynamicDarkColorScheme(context)
     } else {
         dynamicLightColorScheme(context)
     }
+    val colorScheme = wallpaper.copy(
+        background = wallpaper.surfaceContainer,
+        surface = wallpaper.surfaceContainer,
+    )
     MaterialExpressiveTheme(
         colorScheme = colorScheme,
         motionScheme = MotionScheme.expressive(),

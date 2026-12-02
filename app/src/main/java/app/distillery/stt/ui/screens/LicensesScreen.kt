@@ -61,7 +61,7 @@ fun LicensesScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                 )
             }
             item(key = "items-${group.title}") {
-                Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
+                Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceBright) {
                     Column {
                         group.components.forEach { component ->
                             ListItem(
@@ -71,7 +71,7 @@ fun LicensesScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                                     AssistChip(onClick = { onOpen(component.id) }, label = { Text(component.license) })
                                 },
                                 leadingContent = { Icon(painterResource(R.drawable.ic_description), contentDescription = null) },
-                                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clickable { onOpen(component.id) },
