@@ -363,7 +363,7 @@ private fun PlayerBar(state: ReadAloud.State, installed: Set<KokoroVoice>) {
     val context = LocalContext.current
     var voices by remember { mutableStateOf(false) }
     val playing = state.status == ReadAloud.Status.Playing || state.status == ReadAloud.Status.Preparing
-    Surface(color = MaterialTheme.colorScheme.surfaceContainer, tonalElevation = 3.dp) {
+    Surface(color = MaterialTheme.colorScheme.surfaceBright, tonalElevation = 3.dp) {
         Column(
             Modifier
                 .fillMaxWidth()

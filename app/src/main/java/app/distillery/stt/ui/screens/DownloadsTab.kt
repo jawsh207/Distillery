@@ -99,7 +99,7 @@ fun DownloadsTab(onOpenLicenses: () -> Unit) {
     ) {
         // Space used and the Wi-Fi setting, together in one card.
         item(key = "storage") {
-            Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
+            Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceBright) {
               Column {
                 ListItem(
                     headlineContent = {
@@ -118,7 +118,7 @@ fun DownloadsTab(onOpenLicenses: () -> Unit) {
                             },
                         )
                     },
-                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                 )
                 HorizontalDivider(Modifier.padding(horizontal = 20.dp))
@@ -127,7 +127,7 @@ fun DownloadsTab(onOpenLicenses: () -> Unit) {
                     trailingContent = {
                         Switch(checked = wifiOnly, onCheckedChange = { app.settings.wifiOnlyDownloads = it })
                     },
-                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
                     modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
                 )
               }
@@ -207,7 +207,7 @@ private fun SectionHeading(title: String, summary: String, expanded: Boolean, on
     val turn by animateFloatAsState(if (expanded) 90f else 0f, label = "chevron")
     Surface(
         shape = RoundedCornerShape(28.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        color = MaterialTheme.colorScheme.surfaceBright,
         modifier = Modifier.padding(top = 8.dp),
     ) {
         ListItem(
@@ -220,7 +220,7 @@ private fun SectionHeading(title: String, summary: String, expanded: Boolean, on
                     modifier = Modifier.rotate(turn),
                 )
             },
-            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable(onClick = onToggle)

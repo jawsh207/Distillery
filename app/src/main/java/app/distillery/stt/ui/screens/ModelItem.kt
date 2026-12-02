@@ -149,7 +149,7 @@ private fun ModelCard(
     Card(
         shape = RoundedCornerShape(28.dp),
         // Same background for every model; the check mark shows which one is in use.
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

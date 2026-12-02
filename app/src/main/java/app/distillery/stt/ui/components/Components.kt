@@ -108,7 +108,7 @@ fun SectionCard(
     // Every card shares one background so text and buttons keep their contrast
     // in light and dark themes. The status shows in the badge: a check once a
     // step is done.
-    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright)
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
@@ -159,7 +159,7 @@ fun BodyText(text: String, modifier: Modifier = Modifier) {
 fun NavGroup(content: @Composable ColumnScope.() -> Unit) {
     Surface(
         shape = RoundedCornerShape(28.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        color = MaterialTheme.colorScheme.surfaceBright,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(content = content)
@@ -175,7 +175,7 @@ fun NavRow(title: String, subtitle: String, @DrawableRes icon: Int, onClick: () 
         supportingContent = { Text(subtitle) },
         leadingContent = { Icon(painterResource(icon), contentDescription = null) },
         trailingContent = { Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null) },
-        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)

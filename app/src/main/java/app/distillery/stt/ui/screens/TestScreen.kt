@@ -108,7 +108,7 @@ fun TestScreen(onBack: () -> Unit, onOpenModels: () -> Unit) {
         item {
             Card(
                 shape = RoundedCornerShape(28.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
             ) {
                 Column(Modifier.padding(vertical = 8.dp)) {
                     ListItem(
@@ -122,7 +122,7 @@ fun TestScreen(onBack: () -> Unit, onOpenModels: () -> Unit) {
                                 },
                             )
                         },
-                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
                     )
                     ListItem(
                         headlineContent = { Text("Partial results") },
@@ -134,7 +134,7 @@ fun TestScreen(onBack: () -> Unit, onOpenModels: () -> Unit) {
                                 enabled = !tester.listening,
                             )
                         },
-                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
                     )
                     ListItem(
                         headlineContent = { Text("Hide trailing punctuation while speaking") },
@@ -146,7 +146,7 @@ fun TestScreen(onBack: () -> Unit, onOpenModels: () -> Unit) {
                                 enabled = !tester.listening && tester.partialResults,
                             )
                         },
-                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
                     )
                     ListItem(
                         headlineContent = { Text("Ask for formatting") },
@@ -158,7 +158,7 @@ fun TestScreen(onBack: () -> Unit, onOpenModels: () -> Unit) {
                                 enabled = !tester.listening,
                             )
                         },
-                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
                     )
                     ListItem(
                         headlineContent = { Text("Search or command") },
@@ -170,7 +170,7 @@ fun TestScreen(onBack: () -> Unit, onOpenModels: () -> Unit) {
                                 enabled = !tester.listening,
                             )
                         },
-                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
                     )
                 }
             }
@@ -267,7 +267,7 @@ fun TestScreen(onBack: () -> Unit, onOpenModels: () -> Unit) {
         item {
             Card(
                 shape = RoundedCornerShape(28.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
             ) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Transcribe a recording", style = MaterialTheme.typography.titleMedium)
@@ -363,7 +363,7 @@ private fun MicButton(tester: RecognizerTester) {
 private fun Metric(label: String, value: String, modifier: Modifier = Modifier) {
     Card(
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
         modifier = modifier,
     ) {
         Column(Modifier.padding(14.dp)) {
