@@ -14,7 +14,7 @@ import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.content.pm.PackageManager
+import androidx.core.content.PermissionChecker
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -367,7 +367,7 @@ private fun CodeBlock(code: String, context: Context) {
 }
 
 private fun hasMic(context: Context) =
-    context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+    PermissionChecker.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PermissionChecker.PERMISSION_GRANTED
 
 /** The reason the last voice input request failed, with a way to check the model. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
