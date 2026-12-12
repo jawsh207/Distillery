@@ -19,5 +19,6 @@
     <string name="channel_read_aloud">Read aloud</string>
     <string name="channel_read_aloud_description">Playback controls while Distillery reads text aloud</string>
     <string name="action_transcribe">Transcribe</string>
+    <string name="action_voice_input">Voice input</string>
     <string name="action_read_aloud">Read aloud</string>
 </resources>
