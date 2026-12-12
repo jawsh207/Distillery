@@ -7,7 +7,7 @@
 package app.distillery.stt.ui.screens
 
 import android.Manifest
-import android.content.pm.PackageManager
+import androidx.core.content.PermissionChecker
 import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -87,7 +87,7 @@ fun TestScreen(onBack: () -> Unit, onOpenModels: () -> Unit) {
     var defaultName by remember { mutableStateOf<String?>(null) }
     var distilleryIsDefault by remember { mutableStateOf(false) }
     LifecycleResumeEffect(Unit) {
-        micGranted = context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        micGranted = PermissionChecker.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PermissionChecker.PERMISSION_GRANTED
         val current = VoiceInputSetup.currentDefault(context)
         distilleryIsDefault = current == VoiceInputSetup.component(context)
         defaultName = current?.let { component ->
