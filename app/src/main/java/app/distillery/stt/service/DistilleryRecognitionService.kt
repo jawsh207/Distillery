@@ -6,7 +6,7 @@ import android.annotation.SuppressLint
 import android.content.AttributionSource
 import android.content.ContextParams
 import android.content.Intent
-import android.content.pm.PackageManager
+import androidx.core.content.PermissionChecker
 import android.os.RemoteException
 import android.speech.ModelDownloadListener
 import android.speech.RecognitionService
@@ -37,12 +37,6 @@ class DistilleryRecognitionService : RecognitionService() {
 
     /** Live sessions by the framework's per-session callback (identity). */
     private val sessions = ConcurrentHashMap<Callback, RecognitionSession>()
-
-    override fun onCreate() {
-        super.onCreate()
-        // Bound means a caller is about to listen: get the model into memory.
-        app.modelStore.resolveModel(app.settings.chosenModel)?.let(app.engine::preload)
-    }
 
     @SuppressLint("MissingPermission") // RECORD_AUDIO is checked before recording
     override fun onStartListening(recognizerIntent: Intent?, listener: Callback?) {
@@ -86,7 +80,7 @@ class DistilleryRecognitionService : RecognitionService() {
         } else {
             // Recording needs both the caller's permission (checked by the
             // framework) and ours, since Distillery records on the caller's behalf.
-            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            if (PermissionChecker.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PermissionChecker.PERMISSION_GRANTED) {
                 Diagnostics.report("Microphone not allowed", "Distillery doesn't have microphone permission.")
                 Notifications.showNeedsMicrophone(this)
                 listener.safeError(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS)
