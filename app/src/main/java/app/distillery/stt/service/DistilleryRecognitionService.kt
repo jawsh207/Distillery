@@ -6,7 +6,7 @@ import android.annotation.SuppressLint
 import android.content.AttributionSource
 import android.content.ContextParams
 import android.content.Intent
-import androidx.core.content.PermissionChecker
+import android.content.pm.PackageManager
 import android.os.RemoteException
 import android.speech.ModelDownloadListener
 import android.speech.RecognitionService
@@ -80,7 +80,11 @@ class DistilleryRecognitionService : RecognitionService() {
         } else {
             // Recording needs both the caller's permission (checked by the
             // framework) and ours, since Distillery records on the caller's behalf.
-            if (PermissionChecker.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PermissionChecker.PERMISSION_GRANTED) {
+            // Only the grant is checked here: PermissionChecker also folds in the
+            // AppOps "while in use" state, which reports a granted permission as
+            // refused whenever this bound service isn't in the foreground, and
+            // that turned every request into ERROR_INSUFFICIENT_PERMISSIONS.
+            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
                 Diagnostics.report("Microphone not allowed", "Distillery doesn't have microphone permission.")
                 Notifications.showNeedsMicrophone(this)
                 listener.safeError(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS)
