@@ -58,6 +58,21 @@
             </intent-filter>
         </activity>
 
+        <!-- Voice input for apps and keyboards that ask with the RECOGNIZE_SPEECH
+             activity instead of SpeechRecognizer. Distillery records in this
+             window and hands the text back in EXTRA_RESULTS. -->
+        <activity
+            android:name=".speech.RecognizeSpeechActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/action_voice_input"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <!-- The system speech recognition service. Apps and keyboards reach it
              through SpeechRecognizer; the RECORD_AUDIO permission is the
              protection the framework documents for this interface, so only
