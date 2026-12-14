@@ -62,7 +62,14 @@ class RecognizeSpeechActivity : ComponentActivity() {
     private var request: RecognitionRequest? = null
     private var started = false
 
+    /**
+     * The microphone permission prompt is up. On some phones it covers this window fully,
+     * which stops it; that is not the user leaving, so the request stays open.
+     */
+    private var askingForMic = false
+
     private val askForMic = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        askingForMic = false
         if (granted) {
             startListening()
         } else {
@@ -85,6 +92,7 @@ class RecognizeSpeechActivity : ComponentActivity() {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
             startListening()
         } else {
+            askingForMic = true
             askForMic.launch(Manifest.permission.RECORD_AUDIO)
         }
     }
@@ -92,7 +100,7 @@ class RecognizeSpeechActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         // The caller is waiting for a result; give it one if the user left.
-        if (!isFinishing) {
+        if (!isFinishing && !askingForMic) {
             session?.cancel()
             session = null
             setResult(RESULT_CANCELED)
@@ -132,7 +140,7 @@ class RecognizeSpeechActivity : ComponentActivity() {
             model = model,
             request = parsed,
             listener = object : DictationSession.Listener {
-                override fun onPartial(text: String) = onMain { ui = ui.copy(partial = text) }
+                override fun onPartial(text: String) = onMain { ui = ui.copy(partial = masked(text)) }
 
                 override fun onResult(text: String) = onMain { succeed(text) }
 
@@ -143,16 +151,18 @@ class RecognizeSpeechActivity : ComponentActivity() {
 
     private fun succeed(text: String) {
         session = null
-        val shown = if (request?.maskOffensive == true) {
-            (application as DistilleryApplication).offensiveWords.mask(text)
-        } else {
-            text
-        }
         setResult(
             RESULT_OK,
-            Intent().putStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS, arrayListOf(shown)),
+            Intent().putStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS, arrayListOf(masked(text))),
         )
         finish()
+    }
+
+    /** [text] with offensive words masked when the app asked for that (the live words too). */
+    private fun masked(text: String): String = if (request?.maskOffensive == true) {
+        (application as DistilleryApplication).offensiveWords.mask(text)
+    } else {
+        text
     }
 
     private fun showFailure(summary: String, detail: String) {

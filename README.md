@@ -60,6 +60,15 @@ Apps targeting Android 11+ need this in their manifest to see recognition servic
 </queries>
 ```
 
+### Voice screen
+
+Apps can also open Distillery's own voice input window with
+`startActivityForResult(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH), …)`. Distillery records there
+as itself, so the calling app needs no microphone permission and nothing depends on that app being in
+the foreground. The text comes back in `RecognizerIntent.EXTRA_RESULTS` when you pause or tap Done;
+only the final text is returned. `EXTRA_PROMPT`, `EXTRA_LANGUAGE_MODEL`, the silence-length extras and
+`EXTRA_MASK_OFFENSIVE_WORDS` are honoured.
+
 ### Transcribing a recording
 
 Pass the file as `EXTRA_AUDIO_SOURCE`. Leave out the encoding extras for an encoded file; Distillery

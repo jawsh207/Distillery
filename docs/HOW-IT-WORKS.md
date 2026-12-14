@@ -15,6 +15,11 @@ Moonshine speech model on the phone. Words appear as you speak, and the model ke
 phrase you're in the middle of until you pause. Dictation stops by itself after a pause following a
 finished phrase (you choose how long), never in the middle of one, and gives up if nobody speaks.
 
+Some apps ask for voice input by opening a voice screen instead. Distillery answers those with a small
+"Listening…" window of its own: it records there as itself, shows the words as you speak, and hands
+the finished text back when you pause or tap Done. Android sometimes won't let Distillery record for
+an app in the background; this window works then too, because it's on screen.
+
 The model stays loaded for a few minutes after you finish, so the next dictation starts quickly,
 then it's released to free memory.
 
@@ -121,6 +126,7 @@ Paths are under `app/src/main/java/app/distillery/stt/`.
 | Test text to speech (hidden) | `feature/TtsFeature.kt`, with `tts/ui/EngineSpeaker.kt` and `tts/ui/DirectPlayer.kt` |
 | Licenses | `ui/screens/LicensesScreen.kt` and `ui/screens/Licenses.kt` |
 | Dictation for other apps | `service/DistilleryRecognitionService.kt`, `service/RecognitionSession.kt` |
+| Voice input window for other apps | `speech/RecognizeSpeechActivity.kt`, `speech/DictationSession.kt` |
 | Text to speech for other apps | `tts/DistilleryTtsService.kt`, `tts/KokoroSynth.kt` |
 | How words are said | `tts/TextNormalizer.kt`, `tts/Pronouncer.kt` |
 | Transcribing a file, speaker labels and subtitles | `transcribe/FileTranscription.kt`, `transcribe/AudioDecoder.kt` |
