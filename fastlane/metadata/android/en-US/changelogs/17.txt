@@ -1,0 +1,1 @@
+Fixes voice input failing with error 9 ("insufficient permissions") in keyboards and apps even when the microphone was allowed. Apps that open a voice input screen now get Distillery's own Listening window: it shows your words as you speak and hands the text back when you pause or tap Done.
