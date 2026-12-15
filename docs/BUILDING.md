@@ -133,3 +133,11 @@ from the Actions tab; `zapstore.yaml` is the store listing. It builds Zapstore's
 from the secrets above, and signs the release through the `SIGN_WITH` secret (a `bunker://`
 link). `.github/workflows/zapstore-claim.yml` signs a claim message from zapstore.dev on its own.
 See the README's Zapstore section.
+
+### Screenshots
+
+`.github/workflows/screenshots.yml`, run by hand from the Actions tab, builds the debug APK, runs
+`tools/screenshots.sh` on an emulator (it downloads the Tiny model, as a user would) and pushes
+the pictures to the `screenshots` branch to be looked over. The chosen ones live in
+`fastlane/metadata/android/en-US/images/phoneScreenshots/`, where the README and the Zapstore
+listing use them.
