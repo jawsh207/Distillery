@@ -124,3 +124,12 @@ keyPassword=...
 ```
 
 then run `./gradlew assembleRelease`. Without signing values the release build is left unsigned.
+
+### Zapstore
+
+`.github/workflows/zapstore-publish.yml` publishes the newest `v*` release on Zapstore, by hand
+from the Actions tab; `zapstore.yaml` is the store listing. It builds Zapstore's zsp tool with
+`.github/zapstore/ci_proof_signer.go` added, which signs the app's claim with the release key
+from the secrets above, and signs the release through the `SIGN_WITH` secret (a `bunker://`
+link). `.github/workflows/zapstore-claim.yml` signs a claim message from zapstore.dev on its own.
+See the README's Zapstore section.

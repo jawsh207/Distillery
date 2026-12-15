@@ -1,0 +1,25 @@
+# The Zapstore listing (zapstore.dev). New releases come from this repository's GitHub releases
+# tagged vX.Y.Z (not the onnxruntime-… and tts-data-… pre-releases): Zapstore reads each one's
+# notes and its signed Distillery-X.Y.Z.apk. The icon and name come from the APK.
+# See README › Zapstore.
+repository: https://github.com/jawsh207/Distillery
+release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+$'
+match: '^Distillery-[0-9]+\.[0-9]+\.[0-9]+\.apk$'
+
+summary: Private, on-device speech to text and text to speech, via Moonshine and Kokoro
+description: |
+  Speech to text and text to speech for Android 16 and up, entirely on your phone. It plugs into
+  Android's standard voice input, so keyboards and apps get live dictation with no popup, and it
+  is a system text-to-speech engine for any app that reads text aloud.
+
+  - **Private**: audio and text never leave the phone, and there's no account. The only network
+    use is downloading the speech model and voices you choose.
+  - **Live dictation** with partial results, stopping on its own when you pause.
+  - **Transcribe** audio and video files, label who's speaking, and save text or SRT subtitles.
+  - **Read aloud** from any app with 28 American and British English voices; save speech as
+    M4A or WAV.
+  - Moonshine Tiny, Small or Medium, to trade speed for accuracy.
+  - Every model and library is open source (Apache-2.0 and MIT). English only for now.
+license: Apache-2.0
+website: https://github.com/jawsh207/Distillery
+tags: [speech-to-text, text-to-speech, voice-input, offline, privacy]
