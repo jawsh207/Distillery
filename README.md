@@ -27,6 +27,16 @@ English Kokoro voices, for any app that reads text aloud; see [Text to speech](#
 - Android 16+ (minSdk 36), Kotlin, Jetpack Compose. Package `app.distillery.stt`.
 - Apache-2.0. Every dependency and model is OSI-licensed; all licenses are shown in the app.
 
+## Screenshots
+
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Speech to text, with a model ready"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Speech models"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Voices">
+
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Text to speech"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="Read aloud, following along sentence by sentence"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200" alt="Transcribe a recording">
+
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="200" alt="Downloads in dark theme">
+
+Taken on an emulator by the Screenshots workflow (`.github/workflows/screenshots.yml`).
+
 ## Using Distillery from another app
 
 ### Live dictation
