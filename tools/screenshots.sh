@@ -129,7 +129,8 @@ adb shell settings put secure tts_default_synth "$PKG"
 if tap Downloads; then
   sleep 3
   shot downloads
-  if scroll_to Tiny && tap below Tiny Download; then
+  # Tiny's card is taller than what scrolling to its name shows: nudge it up to its button.
+  if scroll_to Tiny && adb shell input swipe 540 1500 540 1000 400 && sleep 1 && tap below Tiny Download; then
     for i in $(seq 1 60); do find_node "Use this model" > /dev/null && break; sleep 5; done
     tap "Use this model" && sleep 2
     shot model-ready
